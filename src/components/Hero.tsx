@@ -1,12 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 import FadeIn from './animations/FadeIn';
+import corgiImage from '@/assets/corgi-easter-egg.png';
 
 interface HeroProps {
   className?: string;
 }
 
 const Hero: React.FC<HeroProps> = ({ className }) => {
+  const [clickCount, setClickCount] = useState(0);
+  const [showCorgi, setShowCorgi] = useState(false);
+
+  const handleTitleClick = () => {
+    const newCount = clickCount + 1;
+    setClickCount(newCount);
+    
+    if (newCount >= 5) {
+      setShowCorgi(true);
+      setTimeout(() => {
+        setShowCorgi(false);
+        setClickCount(0);
+      }, 3000);
+    }
+  };
+
   return (
     <section className={cn('relative min-h-screen flex items-center overflow-hidden', className)}>
       <div className="absolute inset-0 -z-10">
@@ -21,7 +38,10 @@ const Hero: React.FC<HeroProps> = ({ className }) => {
       <div className="container mx-auto px-4 md:px-6 py-20 md:py-32 relative z-10 max-w-4xl">
         <div className="max-w-3xl mx-auto text-center">
           <FadeIn delay={200}>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium tracking-tight text-white leading-tight mb-6">
+            <h1 
+              className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium tracking-tight text-white leading-tight mb-6 cursor-pointer select-none"
+              onClick={handleTitleClick}
+            >
               Orangery Ventures
             </h1>
           </FadeIn>
@@ -36,6 +56,22 @@ const Hero: React.FC<HeroProps> = ({ className }) => {
           </FadeIn>
         </div>
       </div>
+      
+      {/* Corgi Easter Egg */}
+      {showCorgi && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+          <div className="bg-white rounded-full p-8 shadow-2xl animate-bounce">
+            <img 
+              src={corgiImage} 
+              alt="Surprise Corgi!" 
+              className="w-32 h-32 object-contain"
+            />
+            <p className="text-center mt-4 font-serif text-lg text-gray-800">
+              🎉 You found the corgi! 🎉
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
