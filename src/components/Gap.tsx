@@ -5,6 +5,7 @@ import FadeIn from './animations/FadeIn';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface GapProps {
   className?: string;
@@ -14,6 +15,7 @@ const Gap: React.FC<GapProps> = ({ className }) => {
   const [messageIndex, setMessageIndex] = useState(0);
   const [opacity, setOpacity] = useState(1);
   const [email, setEmail] = useState('');
+  const [wantsCorgiPhotos, setWantsCorgiPhotos] = useState(false);
   
   const messages = [
     "List of top 50 active Baltic early stage VCs",
@@ -41,9 +43,12 @@ const Gap: React.FC<GapProps> = ({ className }) => {
     e.preventDefault();
     if (email) {
       console.log('Subscribing email:', email);
+      console.log('Wants corgi photos:', wantsCorgiPhotos);
       // Here you would typically send this to a backend
-      alert(`Thanks for subscribing with ${email}!`);
+      const corgiMessage = wantsCorgiPhotos ? ' You\'ll also receive weekly corgi photos!' : '';
+      alert(`Thanks for subscribing with ${email}!${corgiMessage}`);
       setEmail('');
+      setWantsCorgiPhotos(false);
     }
   };
 
@@ -121,7 +126,7 @@ const Gap: React.FC<GapProps> = ({ className }) => {
                     </Button>
                   </div>
                   
-                  <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">
+                  <form onSubmit={handleSubscribe} className="flex flex-col gap-3">
                     <Input 
                       type="email" 
                       placeholder="Enter your email" 
@@ -130,6 +135,21 @@ const Gap: React.FC<GapProps> = ({ className }) => {
                       onChange={(e) => setEmail(e.target.value)}
                       required
                     />
+                    
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="corgi-photos" 
+                        checked={wantsCorgiPhotos}
+                        onCheckedChange={(checked) => setWantsCorgiPhotos(checked as boolean)}
+                      />
+                      <label 
+                        htmlFor="corgi-photos" 
+                        className="text-sm text-gray-700 cursor-pointer"
+                      >
+                        I want to receive weekly emails with adorable corgi photos 🐕
+                      </label>
+                    </div>
+                    
                     <Button 
                       type="submit" 
                       className="bg-gray-600 hover:bg-gray-700 text-white"
