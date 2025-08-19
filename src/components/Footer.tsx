@@ -57,8 +57,14 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
             </button>
           </div>
           
-          <div className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Orangery Ventures. All rights reserved.
+          <div className="text-sm text-muted-foreground flex flex-col items-center md:items-end space-y-1">
+            <div>
+              &copy; {new Date().getFullYear()} Orangery Ventures. All rights reserved.
+            </div>
+            <div className="text-xs flex items-center space-x-1">
+              <span>Made with 🧡 and supervised by our corgi mascot</span>
+              <span>🐕</span>
+            </div>
           </div>
         </div>
       </div>

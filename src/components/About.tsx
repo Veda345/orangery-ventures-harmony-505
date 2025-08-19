@@ -25,6 +25,25 @@ const About: React.FC<AboutProps> = ({ className }) => {
               <p className="text-lg text-muted-foreground">
                 We are founder-driven and embrace diversity. Orangery brings an inclusive take to venture, inviting and inspiring first-time founders to try tech entrepreneurship.
               </p>
+
+              {/* Charming corgi addition */}
+              <FadeIn delay={300} className="mt-8">
+                <div className="relative w-full max-w-sm rounded-lg overflow-hidden shadow-md">
+                  <img 
+                    src="https://upload.wikimedia.org/wikipedia/commons/3/37/Corgi.jpg"
+                    alt="Adorable Pembroke Welsh Corgi"
+                    className="w-full h-auto object-cover"
+                  />
+                  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+                    <p className="text-white text-sm">
+                      Our office mascot spirit animal 🐕
+                    </p>
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground mt-2">
+                  Image: <a href="https://commons.wikimedia.org/wiki/File:Corgi.jpg" target="_blank" rel="noopener noreferrer" className="underline">Wikimedia Commons</a>, CC BY 2.0
+                </p>
+              </FadeIn>
             </div>
           </FadeIn>
           
