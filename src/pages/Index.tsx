@@ -50,6 +50,15 @@ const Index = () => {
       <About />
       <Community />
       <Footer />
+      
+      {/* Fixed positioned logo in bottom right corner */}
+      <div className="fixed bottom-4 right-4 z-50 opacity-50 hover:opacity-75 transition-opacity duration-300">
+        <img 
+          src="/matter-logo.png" 
+          alt="Matter Logo" 
+          className="w-16 h-16 object-contain"
+        />
+      </div>
     </main>
   );
 };
