@@ -1,69 +1,46 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import FadeIn from './animations/FadeIn';
 
-interface FooterProps {
+interface AboutProps {
   className?: string;
 }
 
-const Footer: React.FC<FooterProps> = ({ className }) => {
-  const scrollToSection = (id: string) => {
-    if (id === 'home') {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    } else {
-      const element = document.getElementById(id);
-      if (element) {
-        window.scrollTo({
-          top: element.offsetTop - 80,
-          behavior: 'smooth'
-        });
-      }
-    }
-  };
-
+const About: React.FC<AboutProps> = ({ className }) => {
   return (
-    <footer id="contact" className={cn('py-20 md:py-32 bg-white border-t border-gray-100', className)}>
+    <section id="about" className={cn('py-20 md:py-32 bg-gray-50', className)}>
       <div className="container mx-auto px-4 md:px-6">
-        <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-4 md:mb-0">
-            <Link to="/" className="text-xl font-serif font-medium tracking-tight">
-              Orangery Ventures
-            </Link>
-          </div>
+        <div className="grid md:grid-cols-12 gap-12 md:gap-20 items-start">
+          <FadeIn className="md:col-span-5">
+            <div className="flex flex-col space-y-6">
+              <div>
+                <span className="text-sm md:text-base font-medium text-orangery-500 mb-2 inline-block">About us</span>
+                <h2 className="text-3xl md:text-5xl font-serif font-medium tracking-tight mb-6">We got started 2025 with a single mission</h2>
+              </div>
+              
+              <p className="text-lg text-muted-foreground">
+                To bring a fresh take into Baltic venture ecosystem.
+              </p>
+              <p className="text-lg text-muted-foreground">
+                We are founder-driven and embrace diversity. Orangery brings an inclusive take to venture, inviting and inspiring first-time founders to try tech entrepreneurship.
+              </p>
+            </div>
+          </FadeIn>
           
-          <div className="flex space-x-6 mb-4 md:mb-0">
-            <button
-              onClick={() => scrollToSection('home')} 
-              className="text-sm hover:text-orangery-500 transition-colors"
-            >
-              Home
-            </button>
-            <button
-              onClick={() => scrollToSection('thesis')} 
-              className="text-sm hover:text-orangery-500 transition-colors"
-            >
-              Thesis
-            </button>
-            <button
-              onClick={() => scrollToSection('investment')} 
-              className="text-sm hover:text-orangery-500 transition-colors"
-            >
-              Investment
-            </button>
-          </div>
-          
-          <div className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Orangery Ventures. All rights reserved.
-          </div>
+          <FadeIn delay={150} className="md:col-span-7">
+            <div className="relative h-[500px] lg:h-[600px] w-full rounded-lg overflow-hidden">
+              <img 
+                src="/lovable-uploads/47f9a1d0-4458-400a-8fc0-79adf093cf18.png"
+                alt="Interior with palm trees and ornate architecture"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </FadeIn>
         </div>
       </div>
-    </footer>
+    </section>
   );
 };
 
-export default Footer;
+export default About;
