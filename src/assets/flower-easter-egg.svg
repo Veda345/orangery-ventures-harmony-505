@@ -1,0 +1,38 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Flower petals -->
+  <g transform="translate(64, 64)">
+    <!-- Top petal -->
+    <ellipse cx="0" cy="-25" rx="12" ry="20" fill="#ff69b4" transform="rotate(0)"/>
+    <!-- Top-right petal -->
+    <ellipse cx="18" cy="-18" rx="12" ry="20" fill="#ff1493" transform="rotate(45)"/>
+    <!-- Right petal -->
+    <ellipse cx="25" cy="0" rx="12" ry="20" fill="#ff69b4" transform="rotate(90)"/>
+    <!-- Bottom-right petal -->
+    <ellipse cx="18" cy="18" rx="12" ry="20" fill="#ff1493" transform="rotate(135)"/>
+    <!-- Bottom petal -->
+    <ellipse cx="0" cy="25" rx="12" ry="20" fill="#ff69b4" transform="rotate(180)"/>
+    <!-- Bottom-left petal -->
+    <ellipse cx="-18" cy="18" rx="12" ry="20" fill="#ff1493" transform="rotate(225)"/>
+    <!-- Left petal -->
+    <ellipse cx="-25" cy="0" rx="12" ry="20" fill="#ff69b4" transform="rotate(270)"/>
+    <!-- Top-left petal -->
+    <ellipse cx="-18" cy="-18" rx="12" ry="20" fill="#ff1493" transform="rotate(315)"/>
+    
+    <!-- Center of flower -->
+    <circle cx="0" cy="0" r="8" fill="#ffd700"/>
+    <circle cx="0" cy="0" r="5" fill="#ffed4e"/>
+    
+    <!-- Small details in center -->
+    <circle cx="-2" cy="-2" r="1" fill="#ff8c00"/>
+    <circle cx="2" cy="2" r="1" fill="#ff8c00"/>
+    <circle cx="2" cy="-2" r="1" fill="#ff8c00"/>
+    <circle cx="-2" cy="2" r="1" fill="#ff8c00"/>
+  </g>
+  
+  <!-- Stem -->
+  <rect x="61" y="90" width="6" height="30" fill="#228b22" rx="3"/>
+  
+  <!-- Leaves -->
+  <ellipse cx="55" cy="100" rx="8" ry="4" fill="#32cd32" transform="rotate(-30 55 100)"/>
+  <ellipse cx="73" cy="105" rx="8" ry="4" fill="#32cd32" transform="rotate(30 73 105)"/>
+</svg>
