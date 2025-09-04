@@ -1,7 +1,7 @@
 import * as React from "react"
 import * as ToastPrimitives from "@radix-ui/react-toast"
 import { cva, type VariantProps } from "class-variance-authority"
-import { X } from "lucide-react"
+import { X, Copy } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
@@ -30,6 +30,10 @@ const toastVariants = cva(
         default: "border bg-background text-foreground",
         destructive:
           "destructive group border-destructive bg-destructive text-destructive-foreground",
+        "snackbar-light": 
+          "border-0 bg-[#EDF5FF] text-[#171717] shadow-[0_2px_10px_4px_rgba(0,0,0,0.1)] rounded-[4px] p-4 min-h-[48px] max-w-[336px]",
+        "snackbar-dark": 
+          "border-0 bg-[#2D2E39] text-[#E7E7E7] shadow-[0_2px_10px_4px_rgba(0,0,0,0.1)] rounded-[4px] p-4 min-h-[48px] max-w-[336px]",
       },
     },
     defaultVariants: {
@@ -61,6 +65,9 @@ const ToastAction = React.forwardRef<
     ref={ref}
     className={cn(
       "inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-sm font-medium ring-offset-background transition-colors hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground group-[.destructive]:focus:ring-destructive",
+      // Snackbar action button styles
+      "group-[.snackbar-light]:border-0 group-[.snackbar-light]:bg-transparent group-[.snackbar-light]:text-[#167DFF] group-[.snackbar-light]:text-[17px] group-[.snackbar-light]:font-normal group-[.snackbar-light]:h-[36px] group-[.snackbar-light]:px-1 group-[.snackbar-light]:rounded-[4px]",
+      "group-[.snackbar-dark]:border-0 group-[.snackbar-dark]:bg-transparent group-[.snackbar-dark]:text-[#63B6F9] group-[.snackbar-dark]:text-[17px] group-[.snackbar-dark]:font-normal group-[.snackbar-dark]:h-[36px] group-[.snackbar-dark]:px-1 group-[.snackbar-dark]:rounded-[4px]",
       className
     )}
     {...props}
@@ -76,6 +83,8 @@ const ToastClose = React.forwardRef<
     ref={ref}
     className={cn(
       "absolute right-2 top-2 rounded-md p-1 text-foreground/50 opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600",
+      // Hide close button for snackbar variants as they auto-dismiss
+      "group-[.snackbar-light]:hidden group-[.snackbar-dark]:hidden",
       className
     )}
     toast-close=""
@@ -92,7 +101,13 @@ const ToastTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Title
     ref={ref}
-    className={cn("text-sm font-semibold", className)}
+    className={cn(
+      "text-sm font-semibold",
+      // Snackbar title styles
+      "group-[.snackbar-light]:text-[16px] group-[.snackbar-light]:font-normal group-[.snackbar-light]:leading-[18px] group-[.snackbar-light]:text-[#171717]",
+      "group-[.snackbar-dark]:text-[16px] group-[.snackbar-dark]:font-normal group-[.snackbar-dark]:leading-[18px] group-[.snackbar-dark]:text-[#E7E7E7]",
+      className
+    )}
     {...props}
   />
 ))
@@ -104,7 +119,13 @@ const ToastDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitives.Description
     ref={ref}
-    className={cn("text-sm opacity-90", className)}
+    className={cn(
+      "text-sm opacity-90",
+      // Snackbar description styles
+      "group-[.snackbar-light]:text-[16px] group-[.snackbar-light]:font-normal group-[.snackbar-light]:leading-[18px] group-[.snackbar-light]:text-[#171717] group-[.snackbar-light]:opacity-100",
+      "group-[.snackbar-dark]:text-[16px] group-[.snackbar-dark]:font-normal group-[.snackbar-dark]:leading-[18px] group-[.snackbar-dark]:text-[#E7E7E7] group-[.snackbar-dark]:opacity-100",
+      className
+    )}
     {...props}
   />
 ))
@@ -113,6 +134,32 @@ ToastDescription.displayName = ToastPrimitives.Description.displayName
 type ToastProps = React.ComponentPropsWithoutRef<typeof Toast>
 
 type ToastActionElement = React.ReactElement<typeof ToastAction>
+
+// Icon component for snackbar toasts
+const ToastIcon = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement> & { 
+    icon?: "copy" | React.ReactNode 
+  }
+>(({ className, icon, ...props }, ref) => {
+  if (!icon) return null
+  
+  return (
+    <div
+      ref={ref}
+      className={cn(
+        "flex items-center justify-center w-6 h-6 shrink-0",
+        "group-[.snackbar-light]:text-[#167DFF]",
+        "group-[.snackbar-dark]:text-[#63B6F9]",
+        className
+      )}
+      {...props}
+    >
+      {icon === "copy" ? <Copy className="w-[13px] h-[17px]" /> : icon}
+    </div>
+  )
+})
+ToastIcon.displayName = "ToastIcon"
 
 export {
   type ToastProps,
@@ -124,4 +171,5 @@ export {
   ToastDescription,
   ToastClose,
   ToastAction,
+  ToastIcon,
 }
