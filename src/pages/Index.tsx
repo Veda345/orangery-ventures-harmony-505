@@ -9,6 +9,7 @@ import InvestmentApproach from '@/components/InvestmentApproach';
 import Community from '@/components/Community';
 import About from '@/components/About';
 import Footer from '@/components/Footer';
+import SnackbarDemo from '@/components/SnackbarDemo';
 
 const Index = () => {
   useEffect(() => {
@@ -49,6 +50,7 @@ const Index = () => {
       <InvestmentApproach />
       <About />
       <Community />
+      <SnackbarDemo />
       <Footer />
     </main>
   );
