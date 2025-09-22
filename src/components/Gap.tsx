@@ -45,8 +45,8 @@ const Gap: React.FC<GapProps> = ({ className }) => {
       console.log('Subscribing email:', email);
       console.log('Wants corgi photos:', wantsCorgiPhotos);
       // Here you would typically send this to a backend
-      const corgiMessage = wantsCorgiPhotos ? ' You\'ll also receive weekly corgi photos!' : '';
-      alert(`Thanks for subscribing with ${email}!${corgiMessage}`);
+      const corgiMessage = wantsCorgiPhotos ? ' 🎉 PLUS you\'ll get weekly adorable corgi photos delivered straight to your inbox! 🐕✨' : '';
+      alert(`🚀 SUCCESS! Thanks for subscribing!${corgiMessage}`);
       setEmail('');
       setWantsCorgiPhotos(false);
     }
