@@ -15,7 +15,7 @@ const Footer: React.FC<FooterProps> = ({ className }) => {
             <img 
               src="/src/assets/corgi-easter-egg.png"
               alt="Corgi"
-              className="w-16 h-16 object-contain"
+              className="w-16 h-16 object-contain drop-shadow-lg"
             />
             <p className="text-sm text-muted-foreground">
               © 2025 Orangery. All rights reserved.
