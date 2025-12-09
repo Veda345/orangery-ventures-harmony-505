@@ -25,7 +25,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ className }) => {
     {
       id: '1',
       name: 'TechHealth',
-      description: 'AI-powered healthcare diagnostics platform helping doctors make faster, more accurate diagnoses.',
+      description: 'Healthcare diagnostics platform helping doctors make faster, more accurate diagnoses.',
       industry: 'HealthTech',
       logo: '/lovable-uploads/placeholder-logo-1.png',
       stage: 'Seed'
