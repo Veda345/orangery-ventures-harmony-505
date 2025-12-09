@@ -118,6 +118,15 @@ const Header: React.FC<HeaderProps> = ({ className }) => {
           >
             Investment
           </button>
+          <button 
+            className="text-left hover:text-orangery-500 transition-colors"
+            onClick={() => {
+              scrollToSection('portfolio');
+              setIsMobileMenuOpen(false);
+            }}
+          >
+            Portfolio
+          </button>
         </nav>
       </div>
     </header>
@@ -147,6 +156,12 @@ const NavLinks: React.FC<NavLinksProps> = ({ scrollToSection }) => (
       onClick={() => scrollToSection('investment')}
     >
       Investment
+    </button>
+    <button 
+      className="text-sm font-medium hover:text-orangery-500 transition-colors"
+      onClick={() => scrollToSection('portfolio')}
+    >
+      Portfolio
     </button>
   </>
 );
