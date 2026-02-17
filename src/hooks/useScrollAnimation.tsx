@@ -10,9 +10,7 @@ export const useScrollAnimation = (threshold = 0.1) => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        setIsVisible(entry.isIntersecting);
       },
       { threshold }
     );

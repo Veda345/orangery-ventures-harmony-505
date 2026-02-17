@@ -20,7 +20,7 @@ const ScrollAnimationWrapper: React.FC<ScrollAnimationWrapperProps> = ({
   delay = 0,
   duration = 800,
   threshold = 0.15,
-  once = true,
+  once = false,
   parallaxSpeed = 0.3,
 }) => {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,9 +33,9 @@ const ScrollAnimationWrapper: React.FC<ScrollAnimationWrapperProps> = ({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
+        if (entry.isIntersecting) {
           setIsVisible(true);
-        } else if (!once && !entry.isIntersecting) {
+        } else if (!once) {
           setIsVisible(false);
         }
       },
@@ -44,7 +44,7 @@ const ScrollAnimationWrapper: React.FC<ScrollAnimationWrapperProps> = ({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [threshold, once, isVisible]);
+  }, [threshold, once]);
 
   useEffect(() => {
     if (animation !== 'parallax') return;
