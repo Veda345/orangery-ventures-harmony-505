@@ -1,0 +1,28 @@
+before-command: |
+  #!/bin/bash
+  set -e
+
+  # Install dependencies using npm
+  npm ci
+preview-port: 6006
+service-previews:
+  - id: dev-server
+    title: Vite Development Server
+    description: Starts the Vite development server for the React application
+    command: |
+      #!/bin/bash
+      set -e
+
+      # Start the Vite development server
+      npm run dev
+    preview-port: 8080
+  - id: storybook
+    title: Storybook
+    description: Starts Storybook for component documentation and development
+    command: |
+      #!/bin/bash
+      set -e
+
+      # Start Storybook on port 6006 without opening browser
+      npx storybook dev -p 6006 --no-open
+    preview-port: 6006
