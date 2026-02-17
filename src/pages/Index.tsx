@@ -10,6 +10,8 @@ import Community from '@/components/Community';
 import About from '@/components/About';
 import Footer from '@/components/Footer';
 import SnackbarDemo from '@/components/SnackbarDemo';
+import ScrollProgressBar from '@/components/ScrollProgressBar';
+import ScrollAnimationWrapper from '@/components/animations/ScrollAnimationWrapper';
 
 const Index = () => {
   useEffect(() => {
@@ -42,14 +44,25 @@ const Index = () => {
   
   return (
     <main className="relative">
+      <ScrollProgressBar />
       <Header />
       <Hero />
-      <Manifesto />
+      <ScrollAnimationWrapper animation="fade-up" delay={100}>
+        <Manifesto />
+      </ScrollAnimationWrapper>
       <Gap />
-      <FoundersInSearch />
-      <InvestmentApproach />
-      <About />
-      <Community />
+      <ScrollAnimationWrapper animation="slide-up" delay={0}>
+        <FoundersInSearch />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper animation="fade-up" delay={150}>
+        <InvestmentApproach />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper animation="scale" delay={200}>
+        <About />
+      </ScrollAnimationWrapper>
+      <ScrollAnimationWrapper animation="fade-up" delay={100}>
+        <Community />
+      </ScrollAnimationWrapper>
       <SnackbarDemo />
       <Footer />
     </main>

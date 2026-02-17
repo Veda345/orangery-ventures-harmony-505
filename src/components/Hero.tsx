@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 import FadeIn from './animations/FadeIn';
+import { useParallax } from '@/hooks/useScrollAnimation';
 import corgiImage from '@/assets/corgi-easter-egg.png';
 
 interface HeroProps {
@@ -10,6 +11,7 @@ interface HeroProps {
 const Hero: React.FC<HeroProps> = ({ className }) => {
   const [clickCount, setClickCount] = useState(0);
   const [showCorgi, setShowCorgi] = useState(false);
+  const parallaxOffset = useParallax(0.3);
 
   const handleTitleClick = () => {
     const newCount = clickCount + 1;
@@ -30,7 +32,8 @@ const Hero: React.FC<HeroProps> = ({ className }) => {
         <img 
           src="/lovable-uploads/a0278ce1-b82d-4ed6-a186-14a9503ef65c.png" 
           alt="Orangery" 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover transition-transform duration-100"
+          style={{ transform: `translateY(${parallaxOffset}px) scale(1.1)` }}
         />
         <div className="absolute inset-0 bg-black/30"></div>
       </div>
