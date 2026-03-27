@@ -8,6 +8,7 @@ import FoundersInSearch from '@/components/FoundersInSearch';
 import InvestmentApproach from '@/components/InvestmentApproach';
 import Community from '@/components/Community';
 import About from '@/components/About';
+import FounderCorgi from '@/components/FounderCorgi';
 import Footer from '@/components/Footer';
 import SnackbarDemo from '@/components/SnackbarDemo';
 
@@ -49,6 +50,7 @@ const Index = () => {
       <FoundersInSearch />
       <InvestmentApproach />
       <About />
+      <FounderCorgi />
       <Community />
       <SnackbarDemo />
       <Footer />
