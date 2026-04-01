@@ -1,46 +1,42 @@
 
 import React from 'react';
 import { cn } from '@/lib/utils';
-import FadeIn from './animations/FadeIn';
 
-interface AboutProps {
+interface FooterProps {
   className?: string;
 }
 
-const About: React.FC<AboutProps> = ({ className }) => {
+const Footer: React.FC<FooterProps> = ({ className }) => {
   return (
-    <section id="about" className={cn('py-20 md:py-32 bg-gray-50', className)}>
+    <footer className={cn('py-12 bg-white border-t', className)}>
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid md:grid-cols-12 gap-12 md:gap-20 items-start">
-          <FadeIn className="md:col-span-5">
-            <div className="flex flex-col space-y-6">
-              <div>
-                <span className="text-sm md:text-base font-medium text-orangery-500 mb-2 inline-block">About us</span>
-                <h2 className="text-3xl md:text-5xl font-serif font-medium tracking-tight mb-6">We got started 2025 with a single mission</h2>
-              </div>
-              
-              <p className="text-lg text-muted-foreground">
-                To bring a fresh take into Baltic venture ecosystem.
-              </p>
-              <p className="text-lg text-muted-foreground">
-                We are founder-driven and embrace diversity. Orangery brings an inclusive take to venture, inviting and inspiring first-time founders to try tech entrepreneurship.
-              </p>
-            </div>
-          </FadeIn>
-          
-          <FadeIn delay={150} className="md:col-span-7">
-            <div className="relative h-[500px] lg:h-[600px] w-full rounded-lg overflow-hidden">
-              <img 
-                src="/lovable-uploads/47f9a1d0-4458-400a-8fc0-79adf093cf18.png"
-                alt="Interior with palm trees and ornate architecture"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </FadeIn>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex items-center gap-4">
+            <img 
+              src="/src/assets/corgi-easter-egg.png"
+              alt="Corgi"
+              className="w-16 h-16 object-contain"
+              style={{ filter: 'drop-shadow(0 10px 8px rgba(30, 58, 138, 0.5))' }}
+            />
+            <p className="text-sm text-muted-foreground">
+              © 2025 Orangery. All rights reserved.
+            </p>
+          </div>
+          <div className="flex gap-6 text-sm">
+            <a href="#about" className="text-muted-foreground hover:text-orangery-500 transition-colors">
+              About
+            </a>
+            <a href="#community" className="text-muted-foreground hover:text-orangery-500 transition-colors">
+              Community
+            </a>
+            <a href="#contact" className="text-muted-foreground hover:text-orangery-500 transition-colors">
+              Contact
+            </a>
+          </div>
         </div>
       </div>
-    </section>
+    </footer>
   );
 };
 
-export default About;
+export default Footer;
